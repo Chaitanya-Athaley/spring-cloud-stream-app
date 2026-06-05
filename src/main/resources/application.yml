@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: spring-cloud-stream-app
+  cloud:
+    function:
+      definition: "processMessage;sampleSupplier;logOutput"
+    stream:
+      output-bindings: manualProducer-out-0
+      bindings:
+        processMessage-in-0:
+          destination: input-topic
+          group: example-group
+          content-type: text/plain
+        processMessage-out-0:
+          destination: output-topic
+          content-type: text/plain
+        sampleSupplier-out-0:
+          destination: input-topic
+          content-type: text/plain
+        logOutput-in-0:
+          destination: output-topic
+          group: output-log-group
+          content-type: text/plain
+        manualProducer-out-0:
+          destination: input-topic
+          content-type: text/plain
+      kafka:
+        binder:
+          brokers: localhost:9092
+          auto-create-topics: true
+  integration:
+    poller:
+      fixed-delay: 10000
+      initial-delay: 5000
+
+logging:
+  level:
+    com.example: INFO
+    org.springframework.kafka: INFO
+
+server:
+  port: 8090
